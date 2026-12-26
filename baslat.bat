@@ -8,7 +8,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if not exist "node_modules\@supabase\supabase-js" (
+if not exist "node_modules\uqr" (
   echo Gerekli dosyalar iniyor, biraz bekle...
   call npm install
   if errorlevel 1 (

@@ -17,6 +17,10 @@ export function gunSonra(gun: number) {
 export const kisaTarih = (tarih: Date) =>
   tarih.toLocaleDateString('tr', { day: 'numeric', month: 'long' })
 
+// "27 Aralık 00:45" gibi yazar
+export const tarihSaat = (tarih: Date) =>
+  tarih.toLocaleString('tr', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+
 // Kaç gün gecikti? Gecikmediyse 0
 export function gecikme(tarih: Date) {
   const birGun = 24 * 60 * 60 * 1000

@@ -43,3 +43,7 @@ button {
 .izgara :focus-visible {
   outline-color: var(--color-mavi-acik);
 }
+
+@page {
+  margin: 10mm;
+}

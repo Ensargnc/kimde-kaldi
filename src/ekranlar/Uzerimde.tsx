@@ -26,7 +26,7 @@ export function Uzerimde({ parcalar, benId, bekliyor, geriVer, sonVerilen, geriA
 
   return (
     <>
-      <UstBolum acik="uzerimde" bendeKac={bendekiler.length}>
+      <UstBolum acik="uzerimde">
         <div className="pt-6 pb-8">
           <h1 className="text-4xl font-bold tracking-tight">Üzerimde</h1>
           <p className="mt-1 text-lg text-[#cbd5e1]">

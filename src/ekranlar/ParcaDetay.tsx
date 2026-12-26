@@ -1,25 +1,22 @@
 import { useState } from 'react'
+import { ArizaBildir } from '../bilesenler/ArizaBildir'
+import { Gecmis } from '../bilesenler/Gecmis'
 import { Sekil } from '../bilesenler/Sekil'
+import { SureSec } from '../bilesenler/SureSec'
 import { UstBolum } from '../bilesenler/UstBolum'
 import { raftaKac, type Parca } from '../parcalar'
 import { gecikme, gunSonra, kisaTarih } from '../tarih'
 
-const sureler = [
-  { ad: '3 gün', gun: 3 },
-  { ad: '1 hafta', gun: 7 },
-  { ad: '2 hafta', gun: 14 },
-]
-
 type Bilgiler = {
   parca: Parca
   benId: string
-  bendeKac: number
   bekliyor: boolean
   al: (donus: Date) => void
   geriVer: () => void
+  arizaBildir: (aciklama: string) => Promise<boolean>
 }
 
-export function ParcaDetay({ parca, benId, bendeKac, bekliyor, al, geriVer }: Bilgiler) {
+export function ParcaDetay({ parca, benId, bekliyor, al, geriVer, arizaBildir }: Bilgiler) {
   const [gun, setGun] = useState(7)
 
   const rafta = raftaKac(parca)
@@ -30,7 +27,7 @@ export function ParcaDetay({ parca, benId, bendeKac, bekliyor, al, geriVer }: Bi
 
   return (
     <>
-      <UstBolum acik="parcalar" bendeKac={bendeKac}>
+      <UstBolum acik="parcalar">
         <div className="flex items-center gap-5 pt-4 pb-8">
           <Sekil
             sekil={parca.sekil}
@@ -42,6 +39,7 @@ export function ParcaDetay({ parca, benId, bendeKac, bekliyor, al, geriVer }: Bi
               {parca.ad}
             </h1>
             <p className="text-lg text-[#cbd5e1]">{parca.aciklama}</p>
+            {parca.yer && <p className="mt-1 text-lg font-semibold">{parca.yer}</p>}
           </div>
         </div>
       </UstBolum>
@@ -64,26 +62,16 @@ export function ParcaDetay({ parca, benId, bendeKac, bekliyor, al, geriVer }: Bi
                 {bekliyor ? 'Bekle…' : 'Geri ver'}
               </button>
             </>
+          ) : parca.arsiv ? (
+            <>
+              <h2 className="text-xl font-bold">Artık ödünç verilmiyor</h2>
+              <p className="mt-1 text-[17px] text-gri">Hoca bu parçayı listeden kaldırdı.</p>
+            </>
           ) : rafta > 0 ? (
             <>
               <h2 className="text-xl font-bold">Ne zaman getireceksin?</h2>
-              <div className="mt-4 grid grid-cols-3 gap-2">
-                {sureler.map((sure) => (
-                  <button
-                    key={sure.gun}
-                    type="button"
-                    aria-pressed={sure.gun === gun}
-                    onClick={() => setGun(sure.gun)}
-                    className={`h-16 cursor-pointer rounded-[10px] border-2 leading-snug transition-colors ${
-                      sure.gun === gun
-                        ? 'border-mavi bg-[#e6eefd]'
-                        : 'border-cizgi bg-white hover:border-mavi'
-                    }`}
-                  >
-                    <span className="block font-semibold">{sure.ad}</span>
-                    <span className="block text-[15px] text-gri">{kisaTarih(gunSonra(sure.gun))}</span>
-                  </button>
-                ))}
+              <div className="mt-4">
+                <SureSec gun={gun} sec={setGun} />
               </div>
               <button
                 type="button"
@@ -99,9 +87,14 @@ export function ParcaDetay({ parca, benId, bendeKac, bekliyor, al, geriVer }: Bi
               <p className="mt-1 text-[17px] text-gri">
                 {siradaki
                   ? `İlk dönecek olan ${siradaki.kisi} adlı kişide, ${kisaTarih(siradaki.donus)} günü bekleniyor.`
-                  : 'Dönüşü geciken biri var, ona sorabilirsin.'}
+                  : alanlar.length > 0
+                    ? 'Dönüşü geciken biri var, ona sorabilirsin.'
+                    : 'Hepsi arızalı, tamir bekliyor.'}
               </p>
             </>
+          )}
+          {(bendeki || (rafta > 0 && !parca.arsiv)) && (
+            <ArizaBildir bende={bendeki !== undefined} bekliyor={bekliyor} bildir={arizaBildir} />
           )}
         </section>
 
@@ -113,7 +106,7 @@ export function ParcaDetay({ parca, benId, bendeKac, bekliyor, al, geriVer }: Bi
             </p>
           </div>
           {alanlar.length === 0 ? (
-            <p className="mt-2 text-[17px] text-gri">Kimsede yok, hepsi rafta.</p>
+            <p className="mt-2 text-[17px] text-gri">Şu an kimsede değil.</p>
           ) : (
             <ul className="mt-2 divide-y divide-[#e2e8f0]">
               {alanlar.map((alan) => {
@@ -131,6 +124,23 @@ export function ParcaDetay({ parca, benId, bendeKac, bekliyor, al, geriVer }: Bi
               })}
             </ul>
           )}
+          {parca.arizalar.length > 0 && (
+            <>
+              <h3 className="mt-4 font-bold">Arızalı</h3>
+              <ul className="mt-1 text-[17px] text-gri">
+                {parca.arizalar.map((a) => (
+                  <li key={a.id} className="wrap-break-word">
+                    {a.aciklama}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+
+        <section className="rounded-kutu border border-cizgi bg-white p-5 md:col-start-2">
+          <h2 className="text-xl font-bold">Son kullananlar</h2>
+          <Gecmis parca={parca} />
         </section>
       </main>
     </>

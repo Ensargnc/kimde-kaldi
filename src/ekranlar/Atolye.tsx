@@ -1,20 +1,34 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useAdres } from '../adres'
+import { hocaMi } from '../hoca'
+import { MenuBilgisi } from '../menu'
 import {
+  arizaBildir,
   geriVer,
   geriVermeyiGeriAl,
   hataYazisi,
   oduncAl,
   parcalariGetir,
+  setAl,
+  setleriGetir,
   type Parca,
+  type ProjeSeti,
 } from '../parcalar'
+import { gecikme } from '../tarih'
 import { ParcaDetay } from './ParcaDetay'
 import { ParcaListesi } from './ParcaListesi'
+import { Setler } from './Setler'
 import { Uzerimde } from './Uzerimde'
+
+// Hoca ekranını yalnızca açan kişi indirir, site herkese hızlı açılsın
+const Hoca = lazy(() => import('./hoca/Hoca').then((m) => ({ default: m.Hoca })))
+const Etiketler = lazy(() => import('./Etiketler').then((m) => ({ default: m.Etiketler })))
 
 // Giriş yaptıktan sonraki bütün ekranlar
 export function Atolye({ benId }: { benId: string }) {
   const [parcalar, setParcalar] = useState<Parca[] | null>(null)
+  const [setler, setSetler] = useState<ProjeSeti[]>([])
+  const [hoca, setHoca] = useState(false)
   const [hata, setHata] = useState('')
   const [bekliyor, setBekliyor] = useState(false)
   // Yanlışlıkla basılırsa geri alabilmek için son geri verilen
@@ -24,12 +38,19 @@ export function Atolye({ benId }: { benId: string }) {
 
   const yenile = useCallback(async () => {
     try {
-      setParcalar(await parcalariGetir())
+      const [gelenParcalar, gelenSetler, gelenHoca] = await Promise.all([
+        parcalariGetir(),
+        setleriGetir(),
+        hocaMi(benId),
+      ])
+      setParcalar(gelenParcalar)
+      setSetler(gelenSetler)
+      setHoca(gelenHoca)
       setHata('')
     } catch (e) {
       setHata(hataYazisi(e))
     }
-  }, [])
+  }, [benId])
 
   // Açılınca ve siteye geri dönünce listeyi yeniden getir (başkası parça almış olabilir)
   useEffect(() => {
@@ -96,13 +117,19 @@ export function Atolye({ benId }: { benId: string }) {
 
   const parca = parcalar.find((p) => adres === `#/parca/${p.id}`)
   const uzerimdeAcik = adres === '#/uzerimde'
-  const bendeKac = parcalar.filter((p) => p.alanlar.some((alan) => alan.kisiId === benId)).length
+  const setlerAcik = adres === '#/setler'
+  const hocaAcik = hoca && adres.startsWith('#/hoca')
+  const etiketlerAcik = hoca && adres === '#/etiketler'
+  const baskaEkran = parca || uzerimdeAcik || setlerAcik || hocaAcik || etiketlerAcik
+  const verilenler = parcalar.filter((p) => !p.arsiv)
+  const bendekiler = parcalar.flatMap((p) => p.alanlar.filter((alan) => alan.kisiId === benId))
+  const geciken = bendekiler.filter((alan) => gecikme(alan.donus) > 0).length
 
   return (
-    <>
+    <MenuBilgisi value={{ bendeKac: bendekiler.length, geciken, hoca }}>
       {/* Liste silinmiyor, sadece gizleniyor. Böylece aradığın kelime geri dönünce duruyor. */}
-      <div hidden={parca !== undefined || uzerimdeAcik}>
-        <ParcaListesi parcalar={parcalar} bendeKac={bendeKac} />
+      <div hidden={Boolean(baskaEkran)}>
+        <ParcaListesi parcalar={verilenler} />
       </div>
 
       {parca && (
@@ -110,10 +137,10 @@ export function Atolye({ benId }: { benId: string }) {
           key={parca.id}
           parca={parca}
           benId={benId}
-          bendeKac={bendeKac}
           bekliyor={bekliyor}
           al={(donus) => al(parca, donus)}
           geriVer={() => ver(parca)}
+          arizaBildir={(aciklama) => yap(() => arizaBildir(parca.id, aciklama))}
         />
       )}
 
@@ -127,6 +154,32 @@ export function Atolye({ benId }: { benId: string }) {
           geriAl={geriAl}
         />
       )}
+
+      {setlerAcik && (
+        <Setler
+          setler={setler}
+          parcalar={parcalar}
+          benId={benId}
+          bekliyor={bekliyor}
+          al={async (set, donus) => {
+            if (await yap(() => setAl(set.id, donus))) window.location.hash = '#/uzerimde'
+          }}
+        />
+      )}
+
+      <Suspense fallback={<p className="p-10 text-center text-lg">Geliyor…</p>}>
+        {hocaAcik && (
+          <Hoca
+            adres={adres}
+            parcalar={parcalar}
+            setler={setler}
+            benId={benId}
+            bekliyor={bekliyor}
+            yap={yap}
+          />
+        )}
+        {etiketlerAcik && <Etiketler parcalar={verilenler} />}
+      </Suspense>
 
       <div role="alert" className="pointer-events-none fixed inset-x-0 bottom-0 flex justify-center p-5">
         {hata && (
@@ -142,6 +195,6 @@ export function Atolye({ benId }: { benId: string }) {
           </p>
         )}
       </div>
-    </>
+    </MenuBilgisi>
   )
 }

@@ -22,7 +22,7 @@ export function ParcaKutusu({ parca }: { parca: Parca }) {
         <span className="px-1 pb-1">
           <span className="block text-[17px] leading-tight font-semibold">{parca.ad}</span>
           <span className="block text-[15px] text-gri tabular-nums">
-            {bitti ? 'Hepsi dışarıda' : `${parca.toplam} taneden ${rafta} rafta`}
+            {bitti ? 'Rafta yok' : `${parca.toplam} taneden ${rafta} rafta`}
           </span>
         </span>
       </a>

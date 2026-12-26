@@ -9,13 +9,13 @@ const suzgecler = ['Hepsi', 'Rafta', 'Dışarıda']
 // Büyük küçük harfi Türkçeye göre eşitler (I ile ı, İ ile i karışmasın)
 const kucult = (yazi: string) => yazi.toLocaleLowerCase('tr').trim()
 
-export function ParcaListesi({ parcalar, bendeKac }: { parcalar: Parca[]; bendeKac: number }) {
+export function ParcaListesi({ parcalar }: { parcalar: Parca[] }) {
   // React'in hafızası: bunlar değişince ekran kendiliğinden yenilenir
   const [arama, setArama] = useState('')
   const [suzgec, setSuzgec] = useState('Hepsi')
 
   const gorunenler = parcalar.filter((parca) => {
-    const adiUyuyor = kucult(parca.ad).includes(kucult(arama))
+    const adiUyuyor = kucult(`${parca.ad} ${parca.aciklama}`).includes(kucult(arama))
     if (suzgec === 'Rafta') return adiUyuyor && raftaKac(parca) > 0
     if (suzgec === 'Dışarıda') return adiUyuyor && raftaKac(parca) === 0
     return adiUyuyor
@@ -31,7 +31,7 @@ export function ParcaListesi({ parcalar, bendeKac }: { parcalar: Parca[]; bendeK
 
   return (
     <>
-      <UstBolum acik="parcalar" bendeKac={bendeKac}>
+      <UstBolum acik="parcalar">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pt-6 pb-8">
           <div>
             <h1 className="text-4xl font-bold tracking-tight text-balance">Parçalar</h1>

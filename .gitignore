@@ -26,3 +26,6 @@ dist-ssr
 # Bilgisayarda duran Claude skillsleri
 .claude
 .env
+
+# Kutunun wifi şifresi ve anahtarı
+kutu/kimde_kaldi_kutu/ayarlar.h

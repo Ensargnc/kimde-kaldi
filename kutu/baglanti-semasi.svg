@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" font-family="Segoe UI, Arial, sans-serif" font-size="17"><title>Kart okuyuculu kutunun bağlantı şeması</title><rect width="1000" height="760" fill="#f1f5f9"/>
+<rect x="410" y="40" width="180" height="680" rx="12" fill="#1b2740"/>
+<text x="500.0" y="70" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">ESP32</text>
+<text x="500.0" y="92" fill="#cbd5e1" font-size="15" text-anchor="middle">Dev Module</text>
+<rect x="60" y="100" width="210" height="370" rx="12" fill="#1b2740"/>
+<text x="165.0" y="130" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">RC522</text>
+<text x="165.0" y="152" fill="#cbd5e1" font-size="15" text-anchor="middle">kart okuyucu</text>
+<path d="M270 180H410" stroke="#dc2626" stroke-width="4"/>
+<circle cx="270" cy="180" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+<circle cx="410" cy="180" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+<text x="256" y="186" fill="#fff" text-anchor="end">3.3V</text>
+<text x="424" y="186" fill="#fff" font-weight="600" text-anchor="start">3V3</text>
+<path d="M270 222H410" stroke="#334155" stroke-width="4"/>
+<circle cx="270" cy="222" r="6" fill="#334155" stroke="#fff" stroke-width="2"/>
+<circle cx="410" cy="222" r="6" fill="#334155" stroke="#fff" stroke-width="2"/>
+<text x="256" y="228" fill="#fff" text-anchor="end">GND</text>
+<text x="424" y="228" fill="#fff" font-weight="600" text-anchor="start">GND</text>
+<path d="M270 264H410" stroke="#2563eb" stroke-width="4"/>
+<circle cx="270" cy="264" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<circle cx="410" cy="264" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<text x="256" y="270" fill="#fff" text-anchor="end">RST</text>
+<text x="424" y="270" fill="#fff" font-weight="600" text-anchor="start">22</text>
+<path d="M270 306H410" stroke="#2563eb" stroke-width="4"/>
+<circle cx="270" cy="306" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<circle cx="410" cy="306" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<text x="256" y="312" fill="#fff" text-anchor="end">MISO</text>
+<text x="424" y="312" fill="#fff" font-weight="600" text-anchor="start">19</text>
+<path d="M270 348H410" stroke="#2563eb" stroke-width="4"/>
+<circle cx="270" cy="348" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<circle cx="410" cy="348" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<text x="256" y="354" fill="#fff" text-anchor="end">MOSI</text>
+<text x="424" y="354" fill="#fff" font-weight="600" text-anchor="start">23</text>
+<path d="M270 390H410" stroke="#2563eb" stroke-width="4"/>
+<circle cx="270" cy="390" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<circle cx="410" cy="390" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<text x="256" y="396" fill="#fff" text-anchor="end">SCK</text>
+<text x="424" y="396" fill="#fff" font-weight="600" text-anchor="start">18</text>
+<path d="M270 432H410" stroke="#2563eb" stroke-width="4"/>
+<circle cx="270" cy="432" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<circle cx="410" cy="432" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+<text x="256" y="438" fill="#fff" text-anchor="end">SDA (SS)</text>
+<text x="424" y="438" fill="#fff" font-weight="600" text-anchor="start">5</text>
+<text x="60" y="505" fill="#b91c1c" font-weight="700">3.3V olacak, 5V bağlarsan bozulur.</text>
+<text x="60" y="529" fill="#475569">IRQ bacağı boş kalır.</text>
+<rect x="730" y="60" width="210" height="190" rx="12" fill="#1b2740"/>
+<text x="835.0" y="90" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">SG90 servo</text>
+<text x="835.0" y="112" fill="#cbd5e1" font-size="15" text-anchor="middle">kapak kilidi</text>
+<path d="M730 140H590" stroke="#dc2626" stroke-width="4"/>
+<circle cx="730" cy="140" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+<circle cx="590" cy="140" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+<text x="744" y="146" fill="#fff" text-anchor="start">Kırmızı</text>
+<text x="576" y="146" fill="#fff" font-weight="600" text-anchor="end">VIN (5V)</text>
+<path d="M730 182H590" stroke="#334155" stroke-width="4"/>
+<circle cx="730" cy="182" r="6" fill="#334155" stroke="#fff" stroke-width="2"/>
+<circle cx="590" cy="182" r="6" fill="#334155" stroke="#fff" stroke-width="2"/>
+<text x="744" y="188" fill="#fff" text-anchor="start">Kahverengi</text>
+<text x="576" y="188" fill="#fff" font-weight="600" text-anchor="end">GND</text>
+<path d="M730 224H590" stroke="#d97706" stroke-width="4"/>
+<circle cx="730" cy="224" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+<circle cx="590" cy="224" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+<text x="744" y="230" fill="#fff" text-anchor="start">Turuncu</text>
+<text x="576" y="230" fill="#fff" font-weight="600" text-anchor="end">13</text>
+<rect x="730" y="280" width="210" height="120" rx="12" fill="#15803d"/>
+<text x="835.0" y="310" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">Yeşil LED</text>
+<path d="M730 342H590" stroke="#d97706" stroke-width="4"/>
+<circle cx="730" cy="342" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+<circle cx="590" cy="342" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+<text x="744" y="348" fill="#fff" text-anchor="start">Uzun bacak</text>
+<text x="576" y="348" fill="#fff" font-weight="600" text-anchor="end">25</text>
+<rect x="640" y="333" width="46" height="18" rx="4" fill="#e7d3a8" stroke="#8a6d2f"/><text x="663" y="326" font-size="14" fill="#475569" text-anchor="middle">220 Ω</text>
+<path d="M730 378H590" stroke="#334155" stroke-width="4"/>
+<circle cx="730" cy="378" r="6" fill="#334155" stroke="#fff" stroke-width="2"/>
+<circle cx="590" cy="378" r="6" fill="#334155" stroke="#fff" stroke-width="2"/>
+<text x="744" y="384" fill="#fff" text-anchor="start">Kısa bacak</text>
+<text x="576" y="384" fill="#fff" font-weight="600" text-anchor="end">GND</text>
+<rect x="730" y="425" width="210" height="120" rx="12" fill="#b91c1c"/>
+<text x="835.0" y="455" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">Kırmızı LED</text>
+<path d="M730 487H590" stroke="#d97706" stroke-width="4"/>
+<circle cx="730" cy="487" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+<circle cx="590" cy="487" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+<text x="744" y="493" fill="#fff" text-anchor="start">Uzun bacak</text>
+<text x="576" y="493" fill="#fff" font-weight="600" text-anchor="end">26</text>
+<rect x="640" y="478" width="46" height="18" rx="4" fill="#e7d3a8" stroke="#8a6d2f"/><text x="663" y="471" font-size="14" fill="#475569" text-anchor="middle">220 Ω</text>
+<path d="M730 523H590" stroke="#334155" stroke-width="4"/>
+<circle cx="730" cy="523" r="6" fill="#334155" stroke="#fff" stroke-width="2"/>
+<circle cx="590" cy="523" r="6" fill="#334155" stroke="#fff" stroke-width="2"/>
+<text x="744" y="529" fill="#fff" text-anchor="start">Kısa bacak</text>
+<text x="576" y="529" fill="#fff" font-weight="600" text-anchor="end">GND</text>
+<rect x="730" y="570" width="210" height="120" rx="12" fill="#1b2740"/>
+<text x="835.0" y="600" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">Buzzer (aktif)</text>
+<path d="M730 632H590" stroke="#d97706" stroke-width="4"/>
+<circle cx="730" cy="632" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+<circle cx="590" cy="632" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+<text x="744" y="638" fill="#fff" text-anchor="start">+</text>
+<text x="576" y="638" fill="#fff" font-weight="600" text-anchor="end">27</text>
+<path d="M730 668H590" stroke="#334155" stroke-width="4"/>
+<circle cx="730" cy="668" r="6" fill="#334155" stroke="#fff" stroke-width="2"/>
+<circle cx="590" cy="668" r="6" fill="#334155" stroke="#fff" stroke-width="2"/>
+<text x="744" y="674" fill="#fff" text-anchor="start">−</text>
+<text x="576" y="674" fill="#fff" font-weight="600" text-anchor="end">GND</text>
+<text x="60" y="600" fill="#0f172a" font-weight="700">Bütün GND uçları birbirine bağlı olacak.</text>
+<text x="60" y="626" fill="#475569">ESP32 USB kablosundan beslenir.</text>
+<text x="60" y="652" fill="#475569">Kabloları takarken USB çıkık olsun.</text></svg>
