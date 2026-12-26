@@ -43,6 +43,7 @@ npm run dev
 - `src/ekranlar/hoca/`: hoca ekranının sayfaları
 - `src/bilesenler/`: kutu, üst bölüm ve çizim gibi tekrar kullanılan parçalar
 - `src/parcalar.ts`: Supabase'den parçaları getirir, alma ve geri vermeyi kaydeder
+- `src/fotoYukle.ts`: hocanın çektiği fotoğrafı küçültüp yükler
 - `src/hoca.ts`: yalnızca hocanın yapabildiği işler
 - `src/supabase.ts`: Supabase bağlantısı
 - `src/tarih.ts`: tarih hesapları

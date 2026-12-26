@@ -88,8 +88,9 @@ export function Hoca({ adres, parcalar, setler, benId, bekliyor, yap }: Bilgiler
           <ParcaYonetimi
             parcalar={parcalar}
             bekliyor={bekliyor}
-            ekle={(form) => yap(() => is.parcaEkle(form, parcalar.length + 1))}
-            duzenle={(id, form) => yap(() => is.parcaDuzenle(id, form))}
+            ekle={(form, resim) => yap(() => is.parcaEkle(form, parcalar.length + 1, resim))}
+            duzenle={(parca, form, resim) => yap(() => is.parcaDuzenle(parca, form, resim))}
+            arsivle={(id, arsiv) => yap(() => is.parcaArsivle(id, arsiv))}
           />
         ) : adres === '#/hoca/setler' ? (
           <SetYonetimi

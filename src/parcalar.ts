@@ -1,3 +1,4 @@
+import { FotoHatasi } from './fotoYukle'
 import { supabase } from './supabase'
 import { gunYaz } from './tarih'
 
@@ -135,6 +136,7 @@ export async function setAl(setId: number, donus: Date) {
 
 // Hatayı insanın anlayacağı bir cümleye çevirir
 export function hataYazisi(hata: unknown) {
+  if (hata instanceof FotoHatasi) return hata.message
   const { code, message } = hata as { code?: string; message?: string }
   if (code === 'P0001' && message) return `${message}.` // veritabanındaki kendi kuralımız
   if (code === '23505') {

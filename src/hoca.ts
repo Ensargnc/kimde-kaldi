@@ -1,3 +1,4 @@
+import { fotoSil, fotoYukle } from './fotoYukle'
 import type { Parca } from './parcalar'
 import { supabase } from './supabase'
 
@@ -58,13 +59,38 @@ export const kisaAd = (ad: string) =>
 
 export type ParcaFormu = Pick<Parca, 'ad' | 'aciklama' | 'yer' | 'toplam' | 'foto' | 'sekil'>
 
-export async function parcaEkle(form: ParcaFormu, sira: number) {
-  const { error } = await supabase.from('parcalar').insert({ id: kisaAd(form.ad), sira, ...form })
-  if (error) throw error
+// Telefondan fotoğraf seçildiyse önce onu yükler, sonra işi yapar.
+// İş olmazsa yüklediği fotoğrafı geri siler, boşuna yer kaplamasın.
+async function fotoyla<Form extends { foto?: string }>(
+  form: Form,
+  resim: File | null,
+  is: (form: Form) => PromiseLike<{ error: unknown }>,
+) {
+  if (!resim) {
+    const { error } = await is(form)
+    if (error) throw error
+    return
+  }
+  const foto = await fotoYukle(resim)
+  const { error } = await is({ ...form, foto })
+  if (error) {
+    await fotoSil(foto)
+    throw error
+  }
 }
 
-export async function parcaDuzenle(id: string, form: Partial<ParcaFormu> & { arsiv?: boolean }) {
-  const { error } = await supabase.from('parcalar').update(form).eq('id', id)
+export const parcaEkle = (form: ParcaFormu, sira: number, resim: File | null) =>
+  fotoyla(form, resim, (hazir) =>
+    supabase.from('parcalar').insert({ id: kisaAd(form.ad), sira, ...hazir }),
+  )
+
+export async function parcaDuzenle(parca: Parca, form: ParcaFormu, resim: File | null) {
+  await fotoyla(form, resim, (hazir) => supabase.from('parcalar').update(hazir).eq('id', parca.id))
+  if (resim || form.foto !== parca.foto) await fotoSil(parca.foto)
+}
+
+export async function parcaArsivle(id: string, arsiv: boolean) {
+  const { error } = await supabase.from('parcalar').update({ arsiv }).eq('id', id)
   if (error) throw error
 }
 

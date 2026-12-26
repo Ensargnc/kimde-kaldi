@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Gorsel } from '../../bilesenler/Gorsel'
 import { Sekil } from '../../bilesenler/Sekil'
 import { cizimler } from '../../cizimler'
 import { fotolar } from '../../fotolar'
+import { yuklenmisMi } from '../../fotoYukle'
 import type { ParcaFormu } from '../../hoca'
 import { raftaKac, type Parca } from '../../parcalar'
 import { beyazKutu, maviDugme, sadeDugme, yaziKutusu } from '../../stil'
@@ -10,11 +11,12 @@ import { beyazKutu, maviDugme, sadeDugme, yaziKutusu } from '../../stil'
 type Bilgiler = {
   parcalar: Parca[]
   bekliyor: boolean
-  ekle: (form: ParcaFormu) => Promise<boolean>
-  duzenle: (id: string, form: Partial<ParcaFormu> & { arsiv?: boolean }) => Promise<boolean>
+  ekle: (form: ParcaFormu, resim: File | null) => Promise<boolean>
+  duzenle: (parca: Parca, form: ParcaFormu, resim: File | null) => Promise<boolean>
+  arsivle: (id: string, arsiv: boolean) => void
 }
 
-export function ParcaYonetimi({ parcalar, bekliyor, ekle, duzenle }: Bilgiler) {
+export function ParcaYonetimi({ parcalar, bekliyor, ekle, duzenle, arsivle }: Bilgiler) {
   // Hangi formun açık olduğu: 'yeni', bir parçanın id'si ya da hiçbiri
   const [acik, setAcik] = useState('')
   const kapat = () => setAcik('')
@@ -36,8 +38,8 @@ export function ParcaYonetimi({ parcalar, bekliyor, ekle, duzenle }: Bilgiler) {
           <Form
             bekliyor={bekliyor}
             kapat={kapat}
-            kaydet={async (form) => {
-              if (await ekle(form)) kapat()
+            kaydet={async (form, resim) => {
+              if (await ekle(form, resim)) kapat()
             }}
           />
         </div>
@@ -72,7 +74,7 @@ export function ParcaYonetimi({ parcalar, bekliyor, ekle, duzenle }: Bilgiler) {
                   type="button"
                   disabled={bekliyor}
                   aria-label={`${parca.ad} ${parca.arsiv ? 'geri getir' : 'kaldır'}`}
-                  onClick={() => duzenle(parca.id, { arsiv: !parca.arsiv })}
+                  onClick={() => arsivle(parca.id, !parca.arsiv)}
                   className={sadeDugme}
                 >
                   {parca.arsiv ? 'Geri getir' : 'Kaldır'}
@@ -85,8 +87,8 @@ export function ParcaYonetimi({ parcalar, bekliyor, ekle, duzenle }: Bilgiler) {
                   parca={parca}
                   bekliyor={bekliyor}
                   kapat={kapat}
-                  kaydet={async (form) => {
-                    if (await duzenle(parca.id, form)) kapat()
+                  kaydet={async (form, resim) => {
+                    if (await duzenle(parca, form, resim)) kapat()
                   }}
                 />
               </div>
@@ -101,12 +103,26 @@ export function ParcaYonetimi({ parcalar, bekliyor, ekle, duzenle }: Bilgiler) {
 type FormBilgileri = {
   parca?: Parca // varsa düzenliyoruz, yoksa yeni ekliyoruz
   bekliyor: boolean
-  kaydet: (form: ParcaFormu) => void
+  kaydet: (form: ParcaFormu, resim: File | null) => void
   kapat: () => void
 }
 
 function Form({ parca, bekliyor, kaydet, kapat }: FormBilgileri) {
-  const secili = parca ? parca.foto || parca.sekil : fotolar[0].dosya
+  // Şu an seçili olan: hazır fotoğraf, çizim ya da 'telefon'
+  const [secili, setSecili] = useState(parca ? parca.foto || parca.sekil : fotolar[0].dosya)
+  const [resim, setResim] = useState<File | null>(null)
+  const [onizleme, setOnizleme] = useState('')
+
+  // Tarayıcının açtığı geçici resim adresini işimiz bitince kapat
+  useEffect(() => () => URL.revokeObjectURL(onizleme), [onizleme])
+
+  function resimSec(dosya: File | undefined) {
+    if (!dosya) return
+    setResim(dosya)
+    setOnizleme(URL.createObjectURL(dosya))
+    setSecili('telefon')
+  }
+
   const secenek =
     'flex w-24 cursor-pointer flex-col items-center gap-1 rounded-[10px] border-2 border-cizgi p-2 text-center text-[15px] leading-tight has-checked:border-mavi has-checked:bg-[#e6eefd] has-focus-visible:outline-3 has-focus-visible:outline-mavi'
 
@@ -114,8 +130,9 @@ function Form({ parca, bekliyor, kaydet, kapat }: FormBilgileri) {
     olay.preventDefault()
     const form = new FormData(olay.currentTarget)
     const yazi = (ad: string) => String(form.get(ad)).trim()
-    const gorsel = yazi('gorsel')
-    const foto = fotolar.some((f) => f.dosya === gorsel) ? gorsel : ''
+    // Çizimler boşluklu uzun bir yol, fotoğraf adları değil
+    const cizim = cizimler.some((c) => c.sekil === secili) || secili === parca?.sekil
+    const foto = cizim || secili === 'telefon' ? '' : secili
     kaydet({
       ad: yazi('ad'),
       aciklama: yazi('aciklama'),
@@ -123,8 +140,8 @@ function Form({ parca, bekliyor, kaydet, kapat }: FormBilgileri) {
       toplam: Number(form.get('toplam')),
       foto,
       // Çizim seçilmediyse yedek olarak kutu çizimi kalsın
-      sekil: foto ? (parca?.sekil ?? cizimler[cizimler.length - 1].sekil) : gorsel,
-    })
+      sekil: cizim ? secili : (parca?.sekil ?? cizimler[cizimler.length - 1].sekil),
+    }, secili === 'telefon' ? resim : null)
   }
 
   return (
@@ -180,14 +197,50 @@ function Form({ parca, bekliyor, kaydet, kapat }: FormBilgileri) {
       </label>
       <fieldset className="min-w-0 sm:col-span-2">
         <legend className="font-semibold">Fotoğrafı</legend>
+        <label className={`${sadeDugme} mt-1.5 inline-flex cursor-pointer items-center has-focus-visible:outline-3 has-focus-visible:outline-mavi`}>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(olay) => resimSec(olay.target.files?.[0])}
+            className="sr-only"
+          />
+          Fotoğraf çek ya da yükle
+        </label>
+        <p className="mt-1.5 text-gri">Ya da hazır olanlardan seç:</p>
         <div className="mt-1.5 flex flex-wrap gap-2">
+          {onizleme && (
+            <label className={secenek}>
+              <input
+                type="radio"
+                name="gorsel"
+                checked={secili === 'telefon'}
+                onChange={() => setSecili('telefon')}
+                className="sr-only"
+              />
+              <img src={onizleme} alt="" className="size-16 rounded-lg object-cover" />
+              Senin fotoğrafın
+            </label>
+          )}
+          {parca && yuklenmisMi(parca.foto) && (
+            <label className={secenek}>
+              <input
+                type="radio"
+                name="gorsel"
+                checked={secili === parca.foto}
+                onChange={() => setSecili(parca.foto)}
+                className="sr-only"
+              />
+              <Gorsel parca={parca} className="size-16" />
+              Şimdiki
+            </label>
+          )}
           {fotolar.map((f) => (
             <label key={f.dosya} className={secenek}>
               <input
                 type="radio"
                 name="gorsel"
-                value={f.dosya}
-                defaultChecked={f.dosya === secili}
+                checked={f.dosya === secili}
+                onChange={() => setSecili(f.dosya)}
                 className="sr-only"
               />
               <Gorsel parca={{ foto: f.dosya, sekil: '' }} className="size-16" />
@@ -202,8 +255,8 @@ function Form({ parca, bekliyor, kaydet, kapat }: FormBilgileri) {
               <input
                 type="radio"
                 name="gorsel"
-                value={c.sekil}
-                defaultChecked={c.sekil === secili}
+                checked={c.sekil === secili}
+                onChange={() => setSecili(c.sekil)}
                 className="sr-only"
               />
               <Sekil sekil={c.sekil} className="size-10 text-mavi" />
@@ -214,7 +267,7 @@ function Form({ parca, bekliyor, kaydet, kapat }: FormBilgileri) {
       </fieldset>
       <div className="flex gap-2 sm:col-span-2">
         <button type="submit" disabled={bekliyor} className={maviDugme}>
-          Kaydet
+          {bekliyor ? 'Kaydediliyor…' : 'Kaydet'}
         </button>
         <button type="button" onClick={kapat} className={`${sadeDugme} h-12`}>
           Vazgeç
