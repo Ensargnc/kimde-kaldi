@@ -1,0 +1,23 @@
+# Fotoğrafların kaynağı
+
+Hepsi Wikimedia Commons'tan. Arka planlarını temizledim, kırptım ve küçülttüm. CC BY-SA olanların bu halleri de aynı lisansla paylaşılıyor.
+
+| Dosya | Fotoğraf | Çeken | Lisans |
+| --- | --- | --- | --- |
+| arduino-uno.webp | [Arduino Uno - R3.jpg](https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg) | SparkFun Electronics from Boulder, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| breadboard.webp | [Electronics-White-Breadboard.jpg](https://commons.wikimedia.org/wiki/File:Electronics-White-Breadboard.jpg) | Evan-Amos | Kamu malı |
+| cizgi-sensoru.webp | [Módulo Sensor Seguidor de Linha IR HW-201 (Vista Frontal).png](https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Sensor_Seguidor_de_Linha_IR_HW-201_%28Vista_Frontal%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| dc-motor.webp | [Motor DC Amarelo com Caixa de Redução (Vista Frontal-Lateral).png](https://commons.wikimedia.org/wiki/File:Motor_DC_Amarelo_com_Caixa_de_Redu%C3%A7%C3%A3o_%28Vista_Frontal-Lateral%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| hareket-sensoru.webp | [Módulo Sensor de Presença PIR (Lente Fresnel - Vista Frontal).png](https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Sensor_de_Presen%C3%A7a_PIR_%28Lente_Fresnel_-_Vista_Frontal%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| joystick.webp | [Módulo Joystick Analógico HW-504 (Vista Superior).png](https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Joystick_Anal%C3%B3gico_HW-504_%28Vista_Superior%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| mesafe-sensoru.webp | [HC SR04 Ultrasonic Module.jpg](https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_Module.jpg) | Suyash Dwivedi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| motor-surucu.webp | [Módulo Driver de Motor Ponte H L298N (Vista Superior).png](https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Driver_de_Motor_Ponte_H_L298N_%28Vista_Superior%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| multimetre.webp | [Digital universal multimeter (ubt).jpeg](https://commons.wikimedia.org/wiki/File:Digital_universal_multimeter_%28ubt%29.jpeg) | Tomasz Sienicki | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| role.webp | [Módulo Relé 2 Canais HW-383 (Vista Superior).png](https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Rel%C3%A9_2_Canais_HW-383_%28Vista_Superior%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| servo-motor.webp | [Tower Pro SG90 micro servo motor.jpg](https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg) | Suyash Dwivedi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| sicaklik-sensoru.webp | [Módulo Sensor de Umidade e Temperatura DHT22 (Vista Superior).png](https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Sensor_de_Umidade_e_Temperatura_DHT22_%28Vista_Superior%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| step-motor.webp | [Motor de Passo 28BYJ-48 5V DC (Vista Frontal).png](https://commons.wikimedia.org/wiki/File:Motor_de_Passo_28BYJ-48_5V_DC_%28Vista_Frontal%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| step-surucu.webp | [Módulo Driver para Motor de Passo ULN2003AN (Vista Superior).png](https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Driver_para_Motor_de_Passo_ULN2003AN_%28Vista_Superior%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| tus-takimi.webp | [Teclado Matricial de Membrana 4x4 (16 Teclas).png](https://commons.wikimedia.org/wiki/File:Teclado_Matricial_de_Membrana_4x4_%2816_Teclas%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voltaj-dusurucu.webp | [Módulo Regulador de Tensão Step-Down LM259S (Vista Superior).png](https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Regulador_de_Tens%C3%A3o_Step-Down_LM259S_%28Vista_Superior%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| yagmur-sensoru.webp | [Módulo Sensor de Chuva - Nível de Água HW-038 (Vista Frontal).png](https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Sensor_de_Chuva_-_N%C3%ADvel_de_%C3%81gua_HW-038_%28Vista_Frontal%29.png) | Luiz Augusto Souza de Mesquita | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |

@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react'
+import { Gorsel } from '../../bilesenler/Gorsel'
 import { Sekil } from '../../bilesenler/Sekil'
 import { cizimler } from '../../cizimler'
+import { fotolar } from '../../fotolar'
 import type { ParcaFormu } from '../../hoca'
 import { raftaKac, type Parca } from '../../parcalar'
 import { beyazKutu, maviDugme, sadeDugme, yaziKutusu } from '../../stil'
@@ -46,7 +48,7 @@ export function ParcaYonetimi({ parcalar, bekliyor, ekle, duzenle }: Bilgiler) {
           <li key={parca.id} className="p-4">
             <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
               <span className="flex size-14 shrink-0 items-center justify-center rounded-[10px] bg-[#e6eefd] text-mavi">
-                <Sekil sekil={parca.sekil} className="size-10" />
+                <Gorsel parca={parca} className="size-12" />
               </span>
               <div className="min-w-0 grow basis-40">
                 <p className="text-lg leading-tight font-semibold">{parca.ad}</p>
@@ -104,22 +106,24 @@ type FormBilgileri = {
 }
 
 function Form({ parca, bekliyor, kaydet, kapat }: FormBilgileri) {
-  // Parçanın kendi çizimi listede yoksa onu da seçenek olarak göster
-  const secenekler =
-    parca && !cizimler.some((c) => c.sekil === parca.sekil)
-      ? [{ ad: 'Şimdiki', sekil: parca.sekil }, ...cizimler]
-      : cizimler
+  const secili = parca ? parca.foto || parca.sekil : fotolar[0].dosya
+  const secenek =
+    'flex w-24 cursor-pointer flex-col items-center gap-1 rounded-[10px] border-2 border-cizgi p-2 text-center text-[15px] leading-tight has-checked:border-mavi has-checked:bg-[#e6eefd] has-focus-visible:outline-3 has-focus-visible:outline-mavi'
 
   function gonder(olay: FormEvent<HTMLFormElement>) {
     olay.preventDefault()
     const form = new FormData(olay.currentTarget)
     const yazi = (ad: string) => String(form.get(ad)).trim()
+    const gorsel = yazi('gorsel')
+    const foto = fotolar.some((f) => f.dosya === gorsel) ? gorsel : ''
     kaydet({
       ad: yazi('ad'),
       aciklama: yazi('aciklama'),
       yer: yazi('yer'),
       toplam: Number(form.get('toplam')),
-      sekil: yazi('sekil'),
+      foto,
+      // Çizim seçilmediyse yedek olarak kutu çizimi kalsın
+      sekil: foto ? (parca?.sekil ?? cizimler[cizimler.length - 1].sekil) : gorsel,
     })
   }
 
@@ -174,19 +178,32 @@ function Form({ parca, bekliyor, kaydet, kapat }: FormBilgileri) {
           className={yaziKutusu}
         />
       </label>
-      <fieldset className="sm:col-span-2">
-        <legend className="font-semibold">Çizimi</legend>
+      <fieldset className="min-w-0 sm:col-span-2">
+        <legend className="font-semibold">Fotoğrafı</legend>
         <div className="mt-1.5 flex flex-wrap gap-2">
-          {secenekler.map((c, sira) => (
-            <label
-              key={c.ad}
-              className="flex w-20 cursor-pointer flex-col items-center rounded-[10px] border-2 border-cizgi p-2 text-[15px] has-checked:border-mavi has-checked:bg-[#e6eefd] has-focus-visible:outline-3 has-focus-visible:outline-mavi"
-            >
+          {fotolar.map((f) => (
+            <label key={f.dosya} className={secenek}>
               <input
                 type="radio"
-                name="sekil"
+                name="gorsel"
+                value={f.dosya}
+                defaultChecked={f.dosya === secili}
+                className="sr-only"
+              />
+              <Gorsel parca={{ foto: f.dosya, sekil: '' }} className="size-16" />
+              {f.ad}
+            </label>
+          ))}
+        </div>
+        <p className="mt-4 font-semibold">Uygun fotoğraf yoksa bir çizim seç</p>
+        <div className="mt-1.5 flex flex-wrap gap-2">
+          {cizimler.map((c) => (
+            <label key={c.ad} className={secenek}>
+              <input
+                type="radio"
+                name="gorsel"
                 value={c.sekil}
-                defaultChecked={parca ? c.sekil === parca.sekil : sira === 0}
+                defaultChecked={c.sekil === secili}
                 className="sr-only"
               />
               <Sekil sekil={c.sekil} className="size-10 text-mavi" />

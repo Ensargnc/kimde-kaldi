@@ -92,6 +92,15 @@ export function ParcaListesi({ parcalar }: { parcalar: Parca[] }) {
             Burada parça yok. Başka bir kelime ya da başka bir düğme dene.
           </p>
         )}
+
+        <p className="mt-8 text-center text-[15px] text-gri">
+          <a
+            href="https://github.com/Ensargnc/kimde-kaldi/blob/main/public/parcalar/KAYNAK.md"
+            className="underline hover:text-koyu"
+          >
+            Fotoğrafları kim çekti?
+          </a>
+        </p>
       </main>
     </>
   )

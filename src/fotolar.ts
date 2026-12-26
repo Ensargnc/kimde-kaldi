@@ -1,0 +1,20 @@
+// public/parcalar klasöründeki fotoğraflar. Hoca yeni parça eklerken bunlardan seçer.
+export const fotolar = [
+  { ad: 'Arduino Uno', dosya: 'arduino-uno' },
+  { ad: 'Mesafe sensörü', dosya: 'mesafe-sensoru' },
+  { ad: 'Çizgi sensörü', dosya: 'cizgi-sensoru' },
+  { ad: 'Hareket sensörü', dosya: 'hareket-sensoru' },
+  { ad: 'Sıcaklık sensörü', dosya: 'sicaklik-sensoru' },
+  { ad: 'Yağmur sensörü', dosya: 'yagmur-sensoru' },
+  { ad: 'Servo motor', dosya: 'servo-motor' },
+  { ad: 'DC motor', dosya: 'dc-motor' },
+  { ad: 'Step motor', dosya: 'step-motor' },
+  { ad: 'Motor sürücü', dosya: 'motor-surucu' },
+  { ad: 'Step sürücü', dosya: 'step-surucu' },
+  { ad: 'Röle', dosya: 'role' },
+  { ad: 'Voltaj düşürücü', dosya: 'voltaj-dusurucu' },
+  { ad: 'Joystick', dosya: 'joystick' },
+  { ad: 'Tuş takımı', dosya: 'tus-takimi' },
+  { ad: 'Breadboard', dosya: 'breadboard' },
+  { ad: 'Multimetre', dosya: 'multimetre' },
+]

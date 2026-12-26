@@ -18,7 +18,8 @@ export type Parca = {
   arsiv: boolean // true ise artık ödünç verilmiyor
   alanlar: Odunc[] // şu an kimlerde
   arizalar: Ariza[] // bozuk olup tamir bekleyenler
-  sekil: string // çizimi (SVG yolu)
+  foto: string // fotoğraf dosyasının adı, yoksa boş
+  sekil: string // fotoğrafı yoksa çizimi (SVG yolu)
 }
 
 export type Ariza = { id: number; aciklama: string; bildirildi: Date; kisi: string }
@@ -38,7 +39,7 @@ export async function parcalariGetir(): Promise<Parca[]> {
   const { data, error } = await supabase
     .from('parcalar')
     .select(
-      `id, ad, aciklama, yer, toplam, arsiv, sekil,
+      `id, ad, aciklama, yer, toplam, arsiv, foto, sekil,
       oduncler(id, kisi_id, donus, kisiler(ad)),
       arizalar(id, aciklama, bildirildi, kisiler(ad))`,
     )

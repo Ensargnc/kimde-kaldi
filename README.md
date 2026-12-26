@@ -46,6 +46,7 @@ npm run dev
 - `src/hoca.ts`: yalnızca hocanın yapabildiği işler
 - `src/supabase.ts`: Supabase bağlantısı
 - `src/tarih.ts`: tarih hesapları
+- `public/parcalar/`: parça fotoğrafları, [kimin çektiği](public/parcalar/KAYNAK.md)
 - `src/index.css`: renkler
 - `docs/`: yayındaki sitenin hazır hali, `npm run build` ile yenilenir
 - `kutu/`: kart okuyuculu kutunun kodu

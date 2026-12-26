@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Gorsel } from '../bilesenler/Gorsel'
 import { SureSec } from '../bilesenler/SureSec'
 import { UstBolum } from '../bilesenler/UstBolum'
 import { raftaKac, type Parca, type ProjeSeti } from '../parcalar'
@@ -76,8 +77,9 @@ function SetKutusu({ set, icindekiler, benId, bekliyor, al }: KutuBilgileri) {
       <p className="mt-1 text-[17px] text-gri">{set.aciklama}</p>
       <ul className="mt-3 mb-5 divide-y divide-[#e2e8f0]">
         {satirlar.map(({ parca, bende, yok }) => (
-          <li key={parca.id} className="flex justify-between gap-3 py-2.5 text-[17px]">
-            <a href={`#/parca/${parca.id}`} className="font-semibold hover:underline">
+          <li key={parca.id} className="flex items-center gap-3 py-2 text-[17px]">
+            <Gorsel parca={parca} className="size-11 shrink-0 text-mavi" />
+            <a href={`#/parca/${parca.id}`} className="min-w-0 grow font-semibold hover:underline">
               {parca.ad}
             </a>
             <span className={yok ? 'font-semibold text-kirmizi' : 'text-gri'}>

@@ -1,4 +1,4 @@
-import { Sekil } from '../bilesenler/Sekil'
+import { Gorsel } from '../bilesenler/Gorsel'
 import { UstBolum } from '../bilesenler/UstBolum'
 import type { Parca } from '../parcalar'
 import { gecikme, kisaTarih } from '../tarih'
@@ -65,7 +65,7 @@ export function Uzerimde({ parcalar, benId, bekliyor, geriVer, sonVerilen, geriA
             {bendekiler.map(({ parca, donus, gec }) => (
               <li key={parca.id} className="flex items-center gap-3.5 p-4">
                 <span className="flex size-16 shrink-0 items-center justify-center rounded-[10px] bg-[#e6eefd] text-mavi">
-                  <Sekil sekil={parca.sekil} className="size-12" />
+                  <Gorsel parca={parca} className="size-14" />
                 </span>
                 <div className="min-w-0 grow">
                   <a href={`#/parca/${parca.id}`} className="text-lg leading-tight font-semibold hover:underline">

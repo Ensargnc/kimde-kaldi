@@ -56,7 +56,7 @@ export const kisaAd = (ad: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 
-export type ParcaFormu = Pick<Parca, 'ad' | 'aciklama' | 'yer' | 'toplam' | 'sekil'>
+export type ParcaFormu = Pick<Parca, 'ad' | 'aciklama' | 'yer' | 'toplam' | 'foto' | 'sekil'>
 
 export async function parcaEkle(form: ParcaFormu, sira: number) {
   const { error } = await supabase.from('parcalar').insert({ id: kisaAd(form.ad), sira, ...form })

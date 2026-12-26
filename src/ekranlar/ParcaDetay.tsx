@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArizaBildir } from '../bilesenler/ArizaBildir'
 import { Gecmis } from '../bilesenler/Gecmis'
-import { Sekil } from '../bilesenler/Sekil'
+import { Gorsel } from '../bilesenler/Gorsel'
 import { SureSec } from '../bilesenler/SureSec'
 import { UstBolum } from '../bilesenler/UstBolum'
 import { raftaKac, type Parca } from '../parcalar'
@@ -29,11 +29,9 @@ export function ParcaDetay({ parca, benId, bekliyor, al, geriVer, arizaBildir }:
     <>
       <UstBolum acik="parcalar">
         <div className="flex items-center gap-5 pt-4 pb-8">
-          <Sekil
-            sekil={parca.sekil}
-            bitti={rafta === 0}
-            className="size-28 shrink-0 text-mavi-acik sm:size-36"
-          />
+          <span className="flex size-32 shrink-0 items-center justify-center rounded-kutu bg-white p-3 text-mavi sm:size-44">
+            <Gorsel parca={parca} bitti={rafta === 0} className="size-full" />
+          </span>
           <div className="min-w-0">
             <h1 className="text-[32px] leading-tight font-bold tracking-tight text-balance">
               {parca.ad}
