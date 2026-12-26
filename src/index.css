@@ -1,0 +1,45 @@
+/* source: Tailwind sadece bizim src klasörümüze baksın */
+@import 'tailwindcss' source('../src');
+
+/* Sitenin renkleri. Buradaki "mavi", kodda "bg-mavi" ya da "text-mavi" olarak kullanılır. */
+@theme {
+  --font-sans: 'Barlow', 'Segoe UI', sans-serif;
+  --color-koyu: #0f172a;
+  --color-gri: #475569;
+  --color-cizgi: #cbd5e1;
+  --color-zemin: #f1f5f9;
+  --color-lacivert: #1b2740;
+  --color-mavi: #2563eb;
+  --color-mavi-koyu: #1d4ed8;
+  --color-mavi-acik: #93c5fd;
+  --color-kirmizi: #b91c1c;
+  --radius-kutu: 16px;
+}
+
+body {
+  background: var(--color-zemin);
+  color: var(--color-koyu);
+}
+
+/* Üst bölümdeki ince kareli zemin */
+.izgara {
+  background-color: var(--color-lacivert);
+  background-image:
+    linear-gradient(rgb(148 163 184 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 0.1) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-mavi);
+  outline-offset: 2px;
+}
+
+.izgara :focus-visible {
+  outline-color: var(--color-mavi-acik);
+}
